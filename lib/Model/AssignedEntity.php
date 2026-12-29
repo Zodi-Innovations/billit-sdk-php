@@ -190,7 +190,7 @@ class AssignedEntity implements ModelInterface, ArrayAccess
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         $this->container['assigned_amount'] = isset($data['assigned_amount']) ? $data['assigned_amount'] : null;
         $this->container['fx_rate_to_bank_currency'] = isset($data['fx_rate_to_bank_currency']) ? $data['fx_rate_to_bank_currency'] : null;
@@ -324,6 +324,7 @@ class AssignedEntity implements ModelInterface, ArrayAccess
      *
      * @return boolean
      */
+    #[\ReturnTypeWillChange]
     public function offsetExists($offset)
     {
         return isset($this->container[$offset]);
@@ -336,6 +337,7 @@ class AssignedEntity implements ModelInterface, ArrayAccess
      *
      * @return mixed
      */
+    #[\ReturnTypeWillChange]
     public function offsetGet($offset)
     {
         return isset($this->container[$offset]) ? $this->container[$offset] : null;
@@ -349,6 +351,7 @@ class AssignedEntity implements ModelInterface, ArrayAccess
      *
      * @return void
      */
+    #[\ReturnTypeWillChange]
     public function offsetSet($offset, $value)
     {
         if (is_null($offset)) {
@@ -365,6 +368,7 @@ class AssignedEntity implements ModelInterface, ArrayAccess
      *
      * @return void
      */
+    #[\ReturnTypeWillChange]
     public function offsetUnset($offset)
     {
         unset($this->container[$offset]);
